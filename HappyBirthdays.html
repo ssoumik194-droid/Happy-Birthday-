@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 18th Birthday Susmita!</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- React & ReactDOM -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- Framer Motion -->
+    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+    
+    <style>
+        :root {
+            --font-display: 'Playfair Display', serif;
+            --font-sans: 'Inter', sans-serif;
+        }
+        body {
+            background-color: #030303;
+            color: #d4d4d8;
+            font-family: var(--font-sans);
+            margin: 0;
+            overflow: hidden;
+            cursor: none;
+        }
+        .font-display { font-family: var(--font-display); }
+        .glow-text {
+            text-shadow: 0 0 20px rgba(251, 113, 133, 0.5);
+        }
+        .perspective-3d {
+            perspective: 2000px;
+        }
+        .preserve-3d {
+            transform-style: preserve-3d;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .custom-cursor {
+            width: 25px;
+            height: 25px;
+            background: rgba(251, 113, 133, 0.3);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: screen;
+            box-shadow: 0 0 15px rgba(251, 113, 133, 0.5);
+        }
+        @keyframes rotate-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .rotate-animate {
+            animation: rotate-slow 10s linear infinite;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // Accessing Globals
+        const { useState, useEffect, useMemo, useRef } = React;
+        const { motion, AnimatePresence } = window.Motion || window.FramerMotion;
+
+        // Custom Icon Component with SVG Paths
+        const Icon = ({ name, size = 24, className = "", fill = "none" }) => {
+            const icons = {
+                star: <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />,
+                heart: <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />,
+                chevronRight: <path d="M9 18l6-6-6-6" />,
+                flame: <path d="M12 2c1 2 2 3.5 2 5.5s-2 4-2 4-2-2-2-4 1-3.5 2-5.5z M12 22s5-3 5-8c0-3-2.5-5-5-8-2.5 3-5 5-5 8 0 5 5 8 5 8z" />,
+                cake: <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8M4 11a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2M12 21v-3M8 21v-3M16 21v-3" />
+            };
+
+            return (
+                <svg 
+                    width={size} height={size} 
+                    viewBox="0 0 24 24" 
+                    fill={fill} 
+                    stroke="currentColor" 
+                    strokeWidth="2" 
+                    strokeLinecap="round" 
+                    strokeLinejoin="round" 
+                    className={className}
+                >
+                    {icons[name] || <circle cx="12" cy="12" r="10" />}
+                </svg>
+            );
+        };
+
+        const BackgroundEffects = () => {
+            const stars = useMemo(() => Array.from({ length: 100 }).map((_, i) => ({
+                id: i,
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+                duration: Math.random() * 20 + 10,
+                delay: Math.random() * 5,
+                size: Math.random() * 3 + 1,
+                color: ['#fb7185', '#38bdf8', '#fbbf24', '#a855f7', '#ffffff'][i % 5]
+            })), []);
+
+            return (
+                <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+                    {stars.map((star) => (
+                        <motion.div
+                            key={star.id}
+                            initial={{ opacity: 0, x: 0, y: 0 }}
+                            animate={{ 
+                                opacity: [0, 0.8, 0],
+                                x: [0, (Math.random() - 0.5) * 150],
+                                y: [0, (Math.random() - 0.5) * 150]
+                            }}
+                            transition={{
+                                duration: star.duration,
+                                repeat: Infinity,
+                                delay: star.delay,
+                                ease: "linear"
+                            }}
+                            className="absolute rounded-full"
+                            style={{ 
+                                left: star.left, 
+                                top: star.top, 
+                                width: star.size, 
+                                height: star.size,
+                                backgroundColor: star.color,
+                                boxShadow: `0 0 15px ${star.color}90`
+                            }}
+                        />
+                    ))}
+                    <div className="absolute inset-0 bg-[#030303]/40 backdrop-blur-[1px]" />
+                </div>
+            );
+        };
+
+        const BirthdayCake = () => {
+            const [lit, setLit] = useState(true);
+
+            return (
+                <div className="flex flex-col items-center justify-center py-12 relative">
+                    <div className="relative">
+                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-rose-500/10 blur-[100px] rounded-full" />
+                        <AnimatePresence>
+                            {lit && (
+                                <motion.div
+                                    initial={{ scale: 0, opacity: 0 }}
+                                    animate={{ scale: [1, 1.3, 1], opacity: 1, y: [0, -6, 0], rotate: [0, 10, -10, 0] }}
+                                    exit={{ scale: 0, opacity: 0, filter: 'blur(15px)' }}
+                                    transition={{ duration: 0.6, repeat: Infinity }}
+                                    className="absolute -top-20 left-1/2 -translate-x-1/2 cursor-pointer z-50 transition-all active:scale-150"
+                                    onClick={() => setLit(false)}
+                                >
+                                    <Icon name="flame" size={56} className="text-orange-500 fill-orange-400 blur-[0.5px]" />
+                                    <div className="absolute top-0 left-0 w-full h-full bg-orange-400/40 blur-2xl animate-pulse" />
+                                </motion.div>
+                            )}
+                        </AnimatePresence>
+                        <div className="w-3 h-16 bg-gradient-to-b from-white to-zinc-300 mx-auto rounded-t-full shadow-lg relative z-40 border-x border-zinc-400/20" />
+                        
+                        <div className="relative">
+                            <div className="w-48 h-12 bg-white rounded-t-2xl shadow-xl relative z-30 flex items-center justify-around px-4 border-b border-rose-100/20">
+                                {[1,2,3,4].map(i => <div key={i} className="w-3 h-3 rounded-full bg-rose-200 border border-rose-300/30" />)}
+                            </div>
+                            <div className="w-60 h-16 bg-rose-400/90 -mt-2 relative z-20 overflow-hidden shadow-inner flex flex-col justify-end pb-1 border-x border-rose-300/30">
+                                <div className="absolute top-0 w-full h-3 bg-white/30 rounded-full -mt-1.5 backdrop-blur-sm" />
+                                <div className="flex justify-between px-6 mb-2">
+                                    {[1,2,3,4,5,6,7].map(i => <div key={i} className="w-2.5 h-8 bg-white/25 rounded-full" />)}
+                                </div>
+                            </div>
+                            <div className="w-72 h-28 bg-rose-600 rounded-b-2xl shadow-2xl -mt-2 relative z-10 p-5 border-t border-rose-400/40">
+                                <div className="w-full h-full border border-white/10 rounded-lg flex flex-col items-center justify-center bg-rose-500/10">
+                                    <span className="text-white/50 font-display italic text-[12px] tracking-[0.5em] mb-2 uppercase">SUSMITA</span>
+                                    <div className="flex gap-2">
+                                        <div className="w-1.5 h-1.5 rounded-full bg-white/20" />
+                                        <div className="w-1.5 h-1.5 rounded-full bg-white/20" />
+                                        <div className="w-1.5 h-1.5 rounded-full bg-white/20" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="w-96 h-10 bg-gradient-to-b from-zinc-800 to-black rounded-full blur-[0.5px] -mt-3 shadow-2xl border-t border-white/5 absolute left-1/2 -translate-x-1/2" />
+                        </div>
+                    </div>
+                    {!lit && (
+                        <motion.div initial={{ opacity: 0, scale: 0.8, y: 15 }} animate={{ opacity: 1, scale: 1, y: 0 }} className="mt-16 text-center">
+                            <p className="text-amber-200 font-display italic text-2xl tracking-[0.1em] mb-6 glow-text">তোমার সব স্বপ্ন সত্য হোক, সুস্মিতা...</p>
+                            <div className="flex gap-6 justify-center">
+                                <motion.div animate={{ rotate: 360 }} transition={{ duration: 10, repeat: Infinity, ease: 'linear' }}><Icon name="star" size={24} className="text-amber-400 opacity-60" /></motion.div>
+                                <motion.div animate={{ scale: [1, 1.4, 1] }} transition={{ duration: 1.5, repeat: Infinity }}><Icon name="heart" size={24} className="text-rose-400 opacity-60" /></motion.div>
+                                <motion.div animate={{ rotate: -360 }} transition={{ duration: 10, repeat: Infinity, ease: 'linear' }}><Icon name="star" size={24} className="text-indigo-400 opacity-60" /></motion.div>
+                            </div>
+                        </motion.div>
+                    )}
+                </div>
+            );
+        };
+
+        const Cursor = () => {
+            const [pos, setPos] = useState({ x: 0, y: 0 });
+            useEffect(() => {
+                const move = (e) => setPos({ x: e.clientX, y: e.clientY });
+                window.addEventListener('mousemove', move);
+                return () => window.removeEventListener('mousemove', move);
+            }, []);
+            return <div className="custom-cursor" style={{ left: pos.x, top: pos.y }}></div>;
+        };
+
+        function App() {
+            const [page, setPage] = useState(0);
+            const totalPages = 5;
+
+            const pages = [
+                {
+                    content: (
+                        <div className="flex flex-col items-center justify-center h-full text-center bg-zinc-950 rounded-r-2xl relative overflow-hidden">
+                            <div className="absolute inset-0 opacity-20">
+                                <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?q=80&w=2070&auto=format&fit=crop" className="w-full h-full object-cover" />
+                            </div>
+                            <motion.div className="relative z-10 p-10" initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.5 }}>
+                                <div className="mb-8 inline-flex items-center gap-3 px-6 py-2 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-300 text-[12px] tracking-[0.3em] font-sans uppercase">
+                                    <Icon name="star" size={14} />
+                                    <span>1ST MAY • 18TH BIRTHDAY</span>
+                                </div>
+                                <h1 className="text-6xl md:text-8xl font-display font-light glow-text leading-tight mb-6">
+                                    প্রিয় <span className="text-rose-400 font-medium">সুস্মিতা</span>
+                                </h1>
+                                <p className="text-zinc-400 tracking-[0.5em] uppercase text-[12px] mb-16">তোমার ১৮তম জন্মদিনের একটি ছোট্ট উপন্যাস</p>
+                                <div className="text-rose-300/30 text-[12px] tracking-widest animate-pulse border-t border-white/10 pt-8 uppercase font-sans">Chapter Zero: The Magic of 18</div>
+                            </motion.div>
+                        </div>
+                    )
+                },
+                { 
+                    title: "এক নতুন দিগন্ত", 
+                    text: `আজ ১লা মে, তোমার জীবনের ১৮তম বসন্তের সূচনা। এই নতুন পথে পা রেখে তোমার সব স্বপ্ন যেন একে একে সত্যি হয়, এটাই আমার কামনা।\n\nজীবনের এই গুরুত্বপূর্ণ সময়ে তুমি যেন সবসময় নিজের ওপর ভরসা রাখো, হাসিখুশি থাকো আর সাহস নিয়ে সামনে এগিয়ে যাও।\n\nশুভ ১৮তম জন্মদিন! 🎉`, 
+                    icon: "flame" 
+                },
+                { 
+                    title: "আলোর ছোঁয়া", 
+                    text: `সুস্মিতা, তোমার স্নিগ্ধ চাহনি যেন ভোরের শিশিরভেজা ঘাসের মতো সতেজ আর শান্ত। তোমার একটুখানি হাসিতেই আমার চারপাশের সবকিছু বদলে যায়, পৃথিবীটা হয়ে ওঠে আরও কোমল আর মায়াবী। তোমার উপস্থিতিতেই প্রতিটা মুহূর্ত যেন একটু বেশি সুন্দর লাগে।`, 
+                    icon: "star" 
+                },
+                { 
+                    title: "চিরন্তন প্রেম", 
+                    text: `ভালোবাসা শুধু একটা শব্দ নয়, এটা এমন এক অনুভূতি যা নিঃশব্দে হৃদয়ের গভীরে জায়গা করে নেয়। তোমার পাশে ছায়ার মতো থেকে যাওয়াটাই যেন আমার জীবনের সবচেয়ে বড় শান্তি আর ভরসা।\n\nতোমার সঙ্গে কাটানো প্রতিটা মুহূর্ত আমার কাছে অমূল্য। তুমি ছিলে, আছো, আর সবসময়ই আমার হৃদয়ের একান্ত আপন হয়ে থাকবে।`, 
+                    icon: "heart" 
+                },
+                { isFinal: true }
+            ];
+
+            return (
+                <div className="min-h-screen bg-[#030303] text-zinc-300 overflow-hidden relative selection:bg-rose-500/30">
+                    <BackgroundEffects />
+                    <Cursor />
+                    <div className="relative z-10 flex flex-col items-center justify-center min-h-screen p-6">
+                        <div className="relative w-full max-w-2xl h-[75vh] md:h-[80vh] perspective-3d">
+                            <AnimatePresence mode="wait">
+                                <motion.div
+                                    key={page}
+                                    initial={{ rotateY: 95, opacity: 0 }}
+                                    animate={{ rotateY: 0, opacity: 1 }}
+                                    exit={{ rotateY: -95, opacity: 0 }}
+                                    transition={{ duration: 0.8, ease: "easeInOut" }}
+                                    className="absolute inset-0 cursor-pointer"
+                                    onClick={() => page < totalPages - 1 && setPage(page + 1)}
+                                >
+                                    <div className="w-full h-full glass rounded-3xl border border-white/10 shadow-[0_0_80px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col justify-center items-center text-center p-10 md:p-16 relative">
+                                        {pages[page].isFinal ? (
+                                            <div className="w-full">
+                                                <div className="mb-6 text-rose-300/60 text-sm tracking-[0.4em] uppercase font-sans">The Grand Milestone</div>
+                                                <h2 className="text-5xl md:text-7xl font-display font-bold glow-text mb-6 text-white tracking-tight">Happy Birthday, Susmita!</h2>
+                                                <p className="text-zinc-400 text-base md:text-xl mb-12 italic px-8 font-sans leading-relaxed font-light">
+                                                    সুস্মিতা, তোমার ১৮তম জন্মদিনটা হোক এক রূপকথার মতো। মনে রেখো, আমার এই ছোট্ট গল্পটার শেষ পাতাটা যেন আমাদের ভালোবাসার এক দীর্ঘ কবিতার শুরু।
+                                                </p>
+                                                <div className="space-y-2">
+                                                    <p className="text-[11px] tracking-[0.6em] uppercase text-rose-400/40 font-sans">Make a Wish</p>
+                                                    <p className="text-[10px] tracking-[0.4em] uppercase text-rose-200/20 font-sans">ফুঁ দিয়ে মোমবাতিটি নিভিয়ে দাও</p>
+                                                </div>
+                                                <BirthdayCake />
+                                            </div>
+                                        ) : pages[page].content ? (
+                                            pages[page].content
+                                        ) : (
+                                            <div className="flex flex-col items-center py-8">
+                                                <div className="mb-12 inline-block p-6 bg-rose-500/5 rounded-full border border-rose-500/10">
+                                                    <Icon name={pages[page].icon} size={64} className="text-rose-400 opacity-80" />
+                                                </div>
+                                                <h2 className="text-4xl md:text-5xl font-display font-medium text-white mb-10 tracking-widest uppercase">{pages[page].title}</h2>
+                                                <p className="text-xl md:text-3xl font-sans italic leading-relaxed text-zinc-400 font-extralight px-6 whitespace-pre-wrap">
+                                                    "{pages[page].text}"
+                                                </p>
+                                                <div className="absolute bottom-12 right-12 flex items-center gap-3 text-zinc-600 text-[12px] tracking-[0.4em] uppercase hover:text-rose-400 transition-colors">
+                                                    <span>পরবর্তী অধ্যায়</span>
+                                                    <Icon name="chevronRight" size={18} />
+                                                </div>
+                                            </div>
+                                        )}
+                                    </div>
+                                </motion.div>
+                            </AnimatePresence>
+                        </div>
+                        
+                        <div className="flex gap-6 mt-16 bg-white/5 p-3 rounded-full backdrop-blur-md border border-white/5">
+                             {pages.map((_, i) => (
+                               <div 
+                                 key={i} 
+                                 onClick={(e) => { e.stopPropagation(); setPage(i); }}
+                                 className={`h-2 rounded-full cursor-pointer transition-all duration-700 ${i === page ? 'w-12 bg-rose-500 shadow-[0_0_15px_rgba(244,63,94,0.6)]' : 'w-2 bg-white/10 hover:bg-white/30'}`} 
+                               />
+                             ))}
+                        </div>
+
+                        {page > 0 && (
+                            <button 
+                                onClick={(e) => { e.stopPropagation(); setPage(page - 1); }}
+                                className="mt-10 p-5 bg-white/5 rounded-full hover:bg-white/10 transition-all text-zinc-500 hover:text-white border border-white/10 active:scale-95 group"
+                            >
+                                <Icon name="chevronRight" className="rotate-180 group-hover:-translate-x-1 transition-transform" size={24} />
+                            </button>
+                        )}
+                        
+                        <div className="mt-16 text-[11px] tracking-[1em] text-zinc-600 uppercase opacity-30 font-sans">
+                            Dedicated to Susmita with infinite love
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        const rootDom = document.getElementById('root');
+        const root = ReactDOM.createRoot(rootDom);
+        root.render(<App />);
+    </script>
+</body>
+</html>
